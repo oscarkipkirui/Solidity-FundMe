@@ -5,7 +5,6 @@ import {Script} from "forge-std/Script.sol";
 import {HelperConfig} from "./HelperConfig.s.sol";
 
 contract DeployFundMe is Script {
-    
     function run() external returns (FundMe) {
         HelperConfig helperConfig = new HelperConfig();
         FundMe fundMe;

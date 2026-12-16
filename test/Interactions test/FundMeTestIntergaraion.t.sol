@@ -1,7 +1,7 @@
 //SPDX-License-Identifier:MIT
 pragma solidity ^0.8.30;
 
-import {Test,console} from "forge-std/Test.sol";
+import {Test, console} from "forge-std/Test.sol";
 import {FundMe} from "../../src/FundMe.sol";
 import {DeployFundMe} from "../../script/DeployFundMe.s.sol";
 import {FundFundMe, WithdrawFundMe} from "../../script/Interactions.s.sol";
@@ -18,8 +18,8 @@ contract InteractionsTests is Test {
         deployer = new DeployFundMe();
         fundMe = deployer.run();
         vm.deal(USER, STARTING_BALANCE);
-
     }
+
     function testUserCanFundInteractions() public {
         FundFundMe fundFundMe = new FundFundMe();
         vm.prank(USER);
@@ -30,5 +30,4 @@ contract InteractionsTests is Test {
 
         assert(address(fundMe).balance == 0);
     }
-
 }
